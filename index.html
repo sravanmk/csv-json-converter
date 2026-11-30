@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Convert between CSV, JSON, JSON Lines and Markdown tables in your browser. Nothing is uploaded." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CSV ⇄ JSON Converter</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <h1>CSV <span aria-hidden="true">⇄</span><span class="sr-only">to and from</span> JSON Converter</h1>
+        <p class="tagline">Convert between CSV, JSON, JSON Lines and Markdown tables. Everything runs in your browser; nothing is uploaded.</p>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="panel" id="input-panel" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <h2 id="input-heading">Input</h2>
+          <div class="actions">
+            <button type="button" id="sample-btn" class="btn">Load sample</button>
+            <button type="button" id="clear-btn" class="btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file-input" class="sr-only" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,text/csv,application/json" />
+          <label for="file-input" class="file-label">
+            <strong>Choose a file</strong> or drop one here
+            <span class="hint">CSV, TSV, JSON or JSON Lines</span>
+          </label>
+        </div>
+
+        <label for="input-text" class="field-label">Or paste text</label>
+        <textarea id="input-text" spellcheck="false" autocomplete="off" placeholder="name,age&#10;Ada,36"></textarea>
+
+        <fieldset class="options">
+          <legend class="sr-only">Input options</legend>
+          <label>Input format
+            <select id="input-format">
+              <option value="auto">Auto-detect</option>
+              <option value="csv">CSV</option>
+              <option value="json">JSON</option>
+              <option value="jsonl">JSON Lines</option>
+            </select>
+          </label>
+          <label>CSV delimiter
+            <select id="input-delimiter">
+              <option value="auto">Auto-detect</option>
+              <option value=",">Comma ( , )</option>
+              <option value=";">Semicolon ( ; )</option>
+              <option value="&#9;">Tab</option>
+              <option value="|">Pipe ( | )</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="header-row" checked /> Header row</label>
+          <label class="check"><input type="checkbox" id="infer-types" checked /> Infer types</label>
+        </fieldset>
+
+        <p id="status" class="status" aria-live="polite"></p>
+        <div id="error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section class="panel" id="output-panel" aria-labelledby="output-heading">
+        <div class="panel-head">
+          <h2 id="output-heading">Output</h2>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn" disabled>Copy</button>
+            <button type="button" id="download-btn" class="btn btn-primary" disabled>Download</button>
+          </div>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Output format">
+          <label><input type="radio" name="out-format" value="csv" /><span>CSV</span></label>
+          <label><input type="radio" name="out-format" value="json" checked /><span>JSON</span></label>
+          <label><input type="radio" name="out-format" value="jsonl" /><span>JSON Lines</span></label>
+          <label><input type="radio" name="out-format" value="markdown" /><span>Markdown</span></label>
+        </div>
+
+        <fieldset class="options">
+          <legend class="sr-only">Output options</legend>
+          <label id="out-delimiter-wrap">CSV delimiter
+            <select id="output-delimiter">
+              <option value=",">Comma ( , )</option>
+              <option value=";">Semicolon ( ; )</option>
+              <option value="&#9;">Tab</option>
+              <option value="|">Pipe ( | )</option>
+            </select>
+          </label>
+          <label class="check" id="pretty-wrap"><input type="checkbox" id="pretty" checked /> Pretty-print</label>
+        </fieldset>
+
+        <label for="output-text" class="sr-only">Converted output</label>
+        <textarea id="output-text" readonly spellcheck="false"></textarea>
+        <p id="output-note" class="note" hidden></p>
+      </section>
+
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <h2 id="preview-heading">Preview</h2>
+          <p id="row-count" class="count"></p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="preview-heading">
+          <table id="preview-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+          <p id="empty-preview" class="empty">Paste data or drop a file to see a preview.</p>
+        </div>
+        <p id="preview-note" class="note" hidden></p>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <a href="https://github.com/sravanmk/csv-json-converter">Source on GitHub</a> · MIT License
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
