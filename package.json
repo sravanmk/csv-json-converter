@@ -1,0 +1,20 @@
+{
+  "name": "csv-json-converter",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Convert between CSV, JSON, JSON Lines and Markdown tables in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
